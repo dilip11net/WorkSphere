@@ -1,0 +1,91 @@
+
+<div class="login-container">
+
+  <!-- Branding Section -->
+  <section class="login-brand">
+    <div class="brand-content">
+      <h1>WorkSphere</h1>
+      <p>One platform. Everything at work.</p>
+    </div>
+  </section>
+
+  <!-- Login Form Section -->
+  <section class="login-form-section">
+    <div class="login-card">
+
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Sign in to your WorkSphere account</p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email"
+                 id="email"
+                 formControlName="email"
+                 placeholder="Enter your email"
+                 autocomplete="username" />
+          @if(loginForm.get('email')?.hasError('required') &&
+          loginForm.get('email')?.touched) {
+          <small class="error-message">Email is required.</small>
+          }
+          @if(loginForm.get('email')?.hasError('email') &&
+          loginForm.get('email')?.touched) {
+          <small class="error-message">Please enter a valid email address.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-input-wrapper">
+                <input [type]="showPassword() ? 'text' : 'password'"
+                 id="password"
+                 formControlName="password"
+                 placeholder="Enter your password" 
+                 autocomplete="current-password"
+                 />
+                 <button
+                  type="button"
+                  class="password-toggle"
+                  (click)="togglePasswordVisibility()"
+                  [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                  >
+                   @if (showPassword()) {
+                   <svg lucideEye [size]="20"></svg>
+                  } @else {
+                    <svg lucideEyeOff  [size]="20"></svg>
+                  }
+                 </button>
+          </div>
+          @if (loginForm.get('password')?.hasError('required') &&
+          loginForm.get('password')?.touched) {
+          <small class="error-message">Password is required.</small>
+          }
+          @if (loginForm.get('password')?.hasError('minlength') &&
+          loginForm.get('password')?.touched) {
+          <small class="error-message">Password must be at least 8 characters long.</small>
+          }
+        </div>
+
+        <div class="form-options">
+          <label>
+            <input type="checkbox"
+             [checked]="rememberMe()"
+            (change)="rememberMe.set($any($event.target).checked)"
+             />
+            Remember me
+          </label>
+
+          <a href="#">Forgot Password?</a>
+        </div>
+
+        <button type="submit" [disabled]="loginForm.invalid">Sign In</button>
+      </form>
+
+      <p class="login-footer">
+        © 2026 WorkSphere. All rights reserved.
+      </p>
+
+    </div>
+  </section>
+
+</div>

@@ -13,8 +13,14 @@
     <Folder Include="src\app\core\interceptors\" />
     <Folder Include="src\app\core\models\" />
     <Folder Include="src\app\core\services\" />
-    <Folder Include="src\app\features\" />
-    <Folder Include="src\app\layout\" />
+    <Folder Include="src\app\features\attendance\" />
+    <Folder Include="src\app\features\dashboard\" />
+    <Folder Include="src\app\features\departments\" />
+    <Folder Include="src\app\features\employees\" />
+    <Folder Include="src\app\features\leave\" />
+    <Folder Include="src\app\layout\header\" />
+    <Folder Include="src\app\layout\main-layout\" />
+    <Folder Include="src\app\layout\sidebar\" />
     <Folder Include="src\app\shared\components\" />
     <Folder Include="src\app\shared\directives\" />
     <Folder Include="src\app\shared\pipes\" />
