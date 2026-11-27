@@ -1,0 +1,28 @@
+<Solution>
+  <Folder Name="/src/">
+    <File Path=".env" />
+    <File Path="docker-compose.yml" />
+  </Folder>
+  <Folder Name="/src/ApiGateway/">
+    <Project Path="src/ApiGateway/WorkSphere.ApiGateway/WorkSphere.ApiGateway.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/Employee/">
+    <Project Path="src/Services/Employee/WorkSphere.Employee.Api/WorkSphere.Employee.Api.csproj" />
+    <Project Path="src/Services/Employee/WorkSphere.Employee.Application/WorkSphere.Employee.Application.csproj" />
+    <Project Path="src/Services/Employee/WorkSphere.Employee.Domain/WorkSphere.Employee.Domain.csproj" />
+    <Project Path="src/Services/Employee/WorkSphere.Employee.Infrastructure/WorkSphere.Employee.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Identity/">
+    <Project Path="src/Services/Identity/WorkSphere.Identity.Api/WorkSphere.Identity.Api.csproj" />
+    <Project Path="src/Services/Identity/WorkSphere.Identity.Application/WorkSphere.Identity.Application.csproj" />
+    <Project Path="src/Services/Identity/WorkSphere.Identity.Domain/WorkSphere.Identity.Domain.csproj" />
+    <Project Path="src/Services/Identity/WorkSphere.Identity.Infrastructure/WorkSphere.Identity.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/WebApps/">
+    <Project Path="src/WebApps/worksphere-web/worksphere-web.esproj">
+      <Build />
+      <Deploy />
+    </Project>
+  </Folder>
+</Solution>
