@@ -1,6 +1,8 @@
-using WorkSphere.Identity.Infrastructure;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
+using WorkSphere.Identity.Api.Contracts.Auth;
 using WorkSphere.Identity.Application.Features.Auth.Login;
+using WorkSphere.Identity.Infrastructure;
 using WorkSphere.Identity.Infrastructure.Persistence.Seeding;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -34,28 +36,45 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-var summaries = new[]
+app.MapPost("/api/auth/login", async (
+    LoginRequest request,
+    ISender sender,
+    HttpContext context) =>
 {
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
+    var command = new LoginCommand(
+        request.Email,
+        request.Password
+    );
 
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+    try
+    {
+        var result = await sender.Send(command);
+
+        var cookieOptions = new CookieOptions
+        {
+            HttpOnly = true,
+            Secure = true,
+            SameSite = SameSiteMode.None,
+            Expires = DateTimeOffset.UtcNow.AddMinutes(15),
+            Path = "/"
+        };
+
+        context.Response.Cookies.Append(
+            "worksphere_access_token",
+            result.AccessToken,
+            cookieOptions
+        );
+
+        return Results.Ok(result.User);
+    }
+    catch (UnauthorizedAccessException)
+    {
+        return Results.Unauthorized();
+    }
+
+
+});
+
 
 app.Run();
 
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
