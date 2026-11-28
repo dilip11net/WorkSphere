@@ -1,10 +1,26 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using WorkSphere.Identity.Application.Abstractions.Persistence;
+using WorkSphere.Identity.Infrastructure.Persistence.Context;
+using WorkSphere.Identity.Infrastructure.Persistence.Repositories;
+using WorkSphere.Identity.Application.Abstractions.Security;
+using WorkSphere.Identity.Infrastructure.Security;
 
-namespace WorkSphere.Identity.Infrastructure
+namespace WorkSphere.Identity.Infrastructure;
+
+public static class DependencyInjection
 {
-    internal class DependencyInjection
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddDbContext<IdentityDbContext>(options =>
+            options.UseNpgsql(
+                configuration.GetConnectionString("IdentityDatabase")
+            ));
+
+        services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IPasswordHasher, PasswordHasher>();
+        services.AddScoped<ITokenService, TokenService>();
+        return services;
     }
 }

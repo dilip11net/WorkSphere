@@ -1,8 +1,18 @@
+using WorkSphere.Identity.Infrastructure;
+using MediatR;
+using WorkSphere.Identity.Application.Features.Auth.Login;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddInfrastructure(builder.Configuration);
+
+// MediatR scans the Application assembly and discovers LoginCommandHandler. When the API sends a LoginCommand, MediatR can locate its handler.
+builder.Services.AddMediatR(cfg =>
+    cfg.RegisterServicesFromAssembly(typeof(LoginCommand).Assembly)
+);
 
 var app = builder.Build();
 

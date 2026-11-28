@@ -10,7 +10,7 @@ namespace WorkSphere.Identity.Application.Abstractions.Security
         // Application defines what it needs.
         //Infrastructure decides how password hashing and verification are implemented.
         //The handler doesn't need to know which hashing library is used.
-
+        string HashPassword(string password);
 
         /// <summary>
         /// 
