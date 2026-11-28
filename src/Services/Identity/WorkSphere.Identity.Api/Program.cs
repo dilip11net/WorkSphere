@@ -1,6 +1,7 @@
 using WorkSphere.Identity.Infrastructure;
 using MediatR;
 using WorkSphere.Identity.Application.Features.Auth.Login;
+using WorkSphere.Identity.Infrastructure.Persistence.Seeding;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +16,15 @@ builder.Services.AddMediatR(cfg =>
 );
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var seeder = scope.ServiceProvider
+        .GetRequiredService<IdentitySeeder>();
+
+    await seeder.SeedAsync();
+}
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
